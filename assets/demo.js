@@ -33,6 +33,7 @@ function draw() {
   $('o-tenure').textContent = state.tenure + t(' mois', state.tenure === 1 ? ' month' : ' months'); $('o-MonthlyCharges').textContent = money(state.MonthlyCharges);
   const c = { ...state, TotalCharges: state.tenure ? state.tenure * state.MonthlyCharges : null };
   if (!net) for (const k of NET) c[k] = 'No internet service';
+  window.churnClient = c; dispatchEvent(new Event('churn-change'));
   const { p, phi } = Churn.run(c), risk = p >= Churn.threshold, pc = Math.round(p * 100);
   $('r-p').textContent = pc + t('\u00a0%', '%');
   $('r-v').textContent = risk ? t('Client signalé à risque de départ', 'Flagged as likely to leave') : t('Client qui devrait rester', 'Likely to stay');

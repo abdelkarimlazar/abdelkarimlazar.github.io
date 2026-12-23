@@ -7,6 +7,11 @@ for (const box of document.querySelectorAll('.gl')) {
   g.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(d); } };
 }
 if (!still) {
+  // Écrans en relief : ils se redressent et suivent légèrement le pointeur
+  for (const f of document.querySelectorAll('.pj>.fr')) {
+    f.addEventListener('pointermove', e => { const b = f.getBoundingClientRect(); f.style.setProperty('--ry', ((e.clientX - b.left) / b.width - .5) * 7 + 'deg'); f.style.setProperty('--rx', (.5 - (e.clientY - b.top) / b.height) * 6 + 'deg'); });
+    f.addEventListener('pointerleave', () => { f.style.removeProperty('--ry'); f.style.removeProperty('--rx'); });
+  }
   const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .4 });
   document.querySelectorAll('video.auto').forEach(v => seen.observe(v));
 }

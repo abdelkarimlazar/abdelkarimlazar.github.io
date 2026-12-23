@@ -34,5 +34,6 @@ const Churn = (() => {
     }
     return { p: 1 / (1 + Math.exp(-s)), phi };
   };
-  return { run, threshold: M.thr };
+  const risk = c => { const x = encode(c); let s = M.base; for (const t of M.trees) s += score(x, t); return 1 / (1 + Math.exp(-s)); };
+  return { run, risk, threshold: M.thr };
 })();
