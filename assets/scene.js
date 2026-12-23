@@ -78,7 +78,7 @@ function landscape(box, o) {
   if (o.pin) { canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, yaw }; canvas.setPointerCapture(e.pointerId); }); for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { drag = null; }); }
   return { set: c => { target(c); wake(); } };
 }
-const hero = document.getElementById('land-hero'), demo = document.getElementById('land-demo');
+const d3 = document.documentElement.classList.contains('d3'), hero = !d3 && document.getElementById('land-hero'), demo = !d3 && document.getElementById('land-demo');
 if (hero) landscape(hero, { nx: 84, nz: 24, step: .62, high: 5, fov: 24, dist: 31, y: 9.5, look: 1.9, yaw: -.2, fit: 1.4, bg: 0xffffff, fog: [33, 50], ground: 0xc9dcd9, low: 0x0f7a74, mid: 0xe9e2cf, hot: 0xd9622b })?.set(PLAIN);
 if (demo) {
   const l = landscape(demo, { nx: 37, nz: 21, step: .62, high: 5.4, fov: 30, dist: 28.5, y: 14.5, look: .1, yaw: -.42, fit: 1.95, bg: 0x0a3038, fog: [40, 70], ground: 0x2a5c64, low: 0x138a82, mid: 0xefe6cf, hot: 0xe06a2c, pin: true });

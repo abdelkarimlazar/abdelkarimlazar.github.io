@@ -18,3 +18,7 @@ if (!still) {
 const cp = document.getElementById('cp');
 if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText('lazarabdelkarim06@gmail.com'); cp.textContent = cp.dataset.ok; } catch { cp.textContent = cp.dataset.ko; } };
 }
+{
+const b = document.getElementById('version'), r = document.documentElement;
+if (b && r.classList.contains('gl')) { const on = r.classList.contains('d3'); b.textContent = on ? b.dataset.a : b.dataset.b; b.onclick = () => { try { sessionStorage.removeItem('sans3d'); localStorage.setItem('version', on ? 'simple' : '3d'); } catch {} location.hash = ''; location.reload(); }; } else b?.remove();
+}
